@@ -49,7 +49,7 @@ namespace SEM_Prototype.ArtWorks
                 conn.Open();
 
                 //Check stock
-                string query = "SELECT Quantity FROM [dbo].[Artist] WHERE ArtId =" + artId;
+                string query = "SELECT Quantity FROM [dbo].[Menu] WHERE ArtId =" + artId;
 
                 using (SqlCommand cmdUser = new SqlCommand(query, conn))
                 {
@@ -120,42 +120,42 @@ namespace SEM_Prototype.ArtWorks
             connection();
 
             //sorting feature
-            dataAdapter = new SqlDataAdapter("Select * from Artist WHERE Availability = '1' ORDER BY ArtId DESC", conn);
+            dataAdapter = new SqlDataAdapter("Select * from Menu WHERE Availability = '1' ORDER BY ArtId DESC", conn);
             if (rblCategory.SelectedIndex != -1)
             {
                 switch (ddlArtSort.SelectedIndex)
                 {
                     //Display all
                     case 0:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtId DESC", conn);
+                        command = new SqlCommand("Select * from Menu " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtId DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by name asscending
                     case 1:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtName ASC", conn);
+                        command = new SqlCommand("Select * from Menu " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtName ASC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by name descending
                     case 2:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtName DESC", conn);
+                        command = new SqlCommand("Select * from Menu " + "WHERE Category = @Category AND Availability = '1' ORDER BY ArtName DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by price asscending
                     case 3:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price ASC", conn);
+                        command = new SqlCommand("Select * from Menu " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price ASC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
 
                     //Sort by price descending
                     case 4:
-                        command = new SqlCommand("Select * from Artist " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price DESC", conn);
+                        command = new SqlCommand("Select * from Menu " + "WHERE Category = @Category AND Availability = '1' ORDER BY Price DESC", conn);
                         command.Parameters.AddWithValue("@Category", rblCategory.SelectedIndex + 1);
                         dataAdapter.SelectCommand = command;
                         break;
@@ -170,27 +170,27 @@ namespace SEM_Prototype.ArtWorks
                 {
                     //Display all
                     case 0:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY ArtId DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Menu where Availability = '1' ORDER BY ArtId DESC", conn);
                         break;
 
                     //Sort by name asscending
                     case 1:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY ArtName ASC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Menu where Availability = '1' ORDER BY ArtName ASC", conn);
                         break;
 
                     //Sort by name descending
                     case 2:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY ArtName DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Menu where Availability = '1' ORDER BY ArtName DESC", conn);
                         break;
 
                     //Sort by price asscending
                     case 3:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY Price ASC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Menu where Availability = '1' ORDER BY Price ASC", conn);
                         break;
 
                     //Sort by price descending
                     case 4:
-                        dataAdapter = new SqlDataAdapter("Select * from Artist where Availability = '1' ORDER BY Price DESC", conn);
+                        dataAdapter = new SqlDataAdapter("Select * from Menu where Availability = '1' ORDER BY Price DESC", conn);
                         break;
                 }
             }

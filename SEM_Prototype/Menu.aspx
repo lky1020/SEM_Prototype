@@ -1,17 +1,17 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master" AutoEventWireup="true" CodeBehind="ArtWorks.aspx.cs" Inherits="SEM_Prototype.ArtWorks.ArtWorks" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/WAD.Master" AutoEventWireup="true" CodeBehind="Menu.aspx.cs" Inherits="SEM_Prototype.ArtWorks.ArtWorks" %>
 
 <asp:Content ID="ArtWorks" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header Banner -->
     <div class="container">
-        <img src="img/artwork/header_bg.jpg" alt="" class="artwork-gallery-header-bg" />
+        <img src="img/artwork/header_bg.jpg" alt="" class="menu-gallery-header-bg" />
 
-        <div id="artwork-gallery-header-text" class="artwork-gallery-header-text">
-            Art Gallery
+        <div id="menu-gallery-header-text" class="menu-gallery-header-text">
+            Menu
         </div>
     </div>
 
     <!-- Filter -->
-    <div class="artwork-gallery-filter">
+    <div class="menu-gallery-filter">
 
         <p class="text-f1">Filters</p>
         <hr class="filter-line" />
@@ -48,9 +48,9 @@
     </div>
 
     <!-- Gallery -->
-    <div class="artwork-gallery">
+    <div class="menu-gallery">
         <!-- Sorting & Search -->
-        <div class="art-search-sort">
+        <div class="menu-search-sort">
             <!--   <div class="art-search">Search</div> -->
 
             <div class="art-sort">
@@ -73,13 +73,13 @@
                         <tr>
                             <td>
                                 <a href="ArtWorkDetails.aspx?ArtId=<%#:Eval("ArtId")%>">
-                                    <asp:Image ID="ArtImage" runat="server" CssClass="artwork-gallery-image" ImageUrl='<%# Eval("ArtImage") %>' />
+                                    <asp:Image ID="ArtImage" runat="server" CssClass="menu-gallery-image" ImageUrl='<%# Eval("ArtImage") %>' />
                                 </a>
                             </td>
                         </tr>
                         <tr class="text-a1 padding-b15">
                             <td>
-                                <a href="ArtWorkDetails.aspx?ArtId=<%#:Eval("ArtId")%>" class="art-title">
+                                <a href="ArtWorkDetails.aspx?ArtId=<%#:Eval("ArtId")%>" class="menu-title">
                                     <asp:Label ID="ArtNameLabel" runat="server" Text='<%# Eval("ArtName") %>' />
                                 </a>
                             </td>
@@ -96,7 +96,7 @@
                             </td>
                         </tr>
                     </table>
-                    <asp:Button ID="addToCartBtn" runat="server" Text="Add To Cart" CssClass="art-to-cart-btn add-btn-medium" CommandArgument='<%# Eval("ArtId")%>' CommandName="addtocart" OnClick="addToCartBtn_Click" AutoPostback = false/>
+                    <asp:Button ID="addToCartBtn" runat="server" Text="Add To Cart" CssClass="menu-to-cart-btn add-btn-medium" CommandArgument='<%# Eval("ArtId")%>' CommandName="addtocart" OnClick="addToCartBtn_Click" AutoPostback = false/>
                     <asp:ImageButton ID="loveBtn" runat="server" AlternateText="Add to WishList" OnClick="loveBtn_Click" ImageUrl="img/wishlist/heart-icon-inactive.png" ImageAlign="right" CssClass="love-btn" CommandArgument='<%# Eval("ArtId")%>' CommandName="addtowishlist" />
                     <br /><br />
                 </ItemTemplate>
@@ -135,8 +135,8 @@
 
     <script type="text/javascript">
         const customerToggle = document.querySelector('.toggle');
-        const customerGalleryFilter = document.querySelector('.artwork-gallery-filter');
-        const customerGallery = document.querySelector('.artwork-gallery');
+        const customerGalleryFilter = document.querySelector('.menu-gallery-filter');
+        const customerGallery = document.querySelector('.menu-gallery');
             
         window.setInterval(function () {
 
